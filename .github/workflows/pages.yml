@@ -52,6 +52,8 @@ jobs:
               ],
               'fonts.css': [("url('/fonts/", "url('./fonts/")],
               'js/app.js': [
+                  ("history.replaceState(null, '', `/?room=${data.roomId}`);", "history.replaceState(null, '', `${location.pathname}?room=${data.roomId}`);"),
+                  ("history.replaceState(null, '', '/');", "history.replaceState(null, '', location.pathname);"),
                   ("from '/shared/constants.js'", "from '../shared/constants.js'"),
                   ("from '/js/cards.js'", "from './cards.js'"),
                   ("from '/js/audio.js'", "from './audio.js'"),
