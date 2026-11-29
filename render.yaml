@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: crimson-case
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: CRIMSON_CASE_NO_BROWSER
+        value: "1"
