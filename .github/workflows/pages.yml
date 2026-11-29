@@ -29,6 +29,9 @@ jobs:
           shutil.copytree('public', site, dirs_exist_ok=True)
           (site / 'shared').mkdir(parents=True, exist_ok=True)
           shutil.copy2('src/shared/constants.js', site / 'shared/constants.js')
+          (site / 'src').mkdir(parents=True, exist_ok=True)
+          shutil.copytree('src/server', site / 'src' / 'server', dirs_exist_ok=True)
+          shutil.copytree('src/shared', site / 'src' / 'shared', dirs_exist_ok=True)
           (site / '.nojekyll').write_text('')
 
           if Path('dist/kartu').is_dir():
@@ -43,6 +46,7 @@ jobs:
                   ('href="/cards.css"', 'href="./cards.css"'),
                   ('href="/theme.css"', 'href="./theme.css"'),
                   ('register("/service-worker.js")', 'register("./service-worker.js")'),
+                  ('src="/js/pages-bots.js"', 'src="./js/pages-bots.js"'),
                   ('src="/js/app.js"', 'src="./js/app.js"'),
               ],
               'fonts.css': [("url('/fonts/", "url('./fonts/")],
@@ -63,7 +67,13 @@ jobs:
                   ("'/js/app.js'", "'./js/app.js'"),
                   ("'/js/cards.js'", "'./js/cards.js'"),
                   ("'/js/audio.js'", "'./js/audio.js'"),
+                  ("'/js/pages-bots.js'", "'./js/pages-bots.js'"),
                   ("'/shared/constants.js'", "'./shared/constants.js'"),
+                  ("'/src/server/roomManager.js'", "'./src/server/roomManager.js'"),
+                  ("'/src/server/gameEngine.js'", "'./src/server/gameEngine.js'"),
+                  ("'/src/server/botAI.js'", "'./src/server/botAI.js'"),
+                  ("'/src/server/deck.js'", "'./src/server/deck.js'"),
+                  ("'/src/shared/constants.js'", "'./src/shared/constants.js'"),
               ],
               'manifest.webmanifest': [
                   ('"start_url": "/"', '"start_url": "./index.html"'),
