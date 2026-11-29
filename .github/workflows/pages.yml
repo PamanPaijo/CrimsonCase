@@ -39,6 +39,7 @@ jobs:
 
           replacements = {
               'index.html': [
+                  ('  <script type="module" src="/js/app.js"></script>', '  <script type="module" src="/js/pages-bots.js"></script>\n  <script type="module" src="/js/app.js"></script>'),
                   ('href="/manifest.webmanifest"', 'href="./manifest.webmanifest"'),
                   ('href="/icons/', 'href="./icons/'),
                   ('href="/fonts.css"', 'href="./fonts.css"'),
