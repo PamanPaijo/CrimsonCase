@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#120b08" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/icon.svg" />
+  <title>Crimson Case — Permainan Deduksi &amp; Investigasi</title>
+  <link rel="stylesheet" href="/fonts.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/cards.css" />
+  <link rel="stylesheet" href="/theme.css" />
+</head>
+<body>
+  <!-- ================= IKON (SVG sprite) ================= -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-fedora" viewBox="0 0 64 40">
+        <path d="M14 26 C14 12 20 5 32 5 C44 5 50 12 50 26 Z" />
+        <path d="M24 9 C28 13 36 13 40 9" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2" />
+        <rect x="14" y="20" width="36" height="5" fill="rgba(0,0,0,.4)" />
+        <ellipse cx="32" cy="28" rx="30" ry="7" />
+      </symbol>
+      <symbol id="i-detective" viewBox="0 0 64 64">
+        <path d="M6 64 C8 47 19 41 32 41 C45 41 56 47 58 64 Z" />
+        <path d="M24 41 L32 54 L40 41 Z" fill="rgba(0,0,0,.35)" />
+        <ellipse cx="32" cy="31" rx="9.5" ry="10.5" />
+        <path d="M21 23 C21 11 26 7 32 7 C38 7 43 11 43 23 Z" />
+        <rect x="21" y="19" width="22" height="3.5" fill="rgba(0,0,0,.45)" />
+        <ellipse cx="32" cy="23.5" rx="19" ry="4" />
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <circle cx="12" cy="7.5" r="3.6" /><path d="M5 20c.6-4 3.4-6 7-6s6.4 2 7 6z" />
+        <circle cx="5" cy="9" r="2.6" /><path d="M.5 18.5c.4-2.8 2-4.3 4.5-4.3 1 0 1.8.2 2.5.7C6 16 5.2 17.4 5 18.5z" />
+        <circle cx="19" cy="9" r="2.6" /><path d="M23.5 18.5c-.4-2.8-2-4.3-4.5-4.3-1 0-1.8.2-2.5.7 1.5 1.1 2.3 2.5 2.5 3.6z" />
+      </symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24">
+        <path d="M10.3 1.5h3.4l.5 2.7 1.9.8 2.3-1.6 2.4 2.4-1.6 2.3.8 1.9 2.7.5v3.4l-2.7.5-.8 1.9 1.6 2.3-2.4 2.4-2.3-1.6-1.9.8-.5 2.7h-3.4l-.5-2.7-1.9-.8-2.3 1.6-2.4-2.4 1.6-2.3-.8-1.9-2.7-.5v-3.4l2.7-.5.8-1.9-1.6-2.3 2.4-2.4 2.3 1.6 1.9-.8zM12 8a4 4 0 100 8 4 4 0 000-8z" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.5l15 8.5-15 8.5z" /></symbol>
+      <symbol id="i-door" viewBox="0 0 24 24">
+        <path d="M4 2h11v4h-2V4H6v16h7v-2h2v4H4z" /><path d="M12 11h7.2l-2.6-2.6L18 7l5 5-5 5-1.4-1.4 2.6-2.6H12z" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <path d="M12 1.5a10.5 10.5 0 110 21 10.5 10.5 0 010-21zm0 2a8.5 8.5 0 100 17 8.5 8.5 0 000-17zM11 10h2v8h-2zm0-4h2v2h-2z" />
+      </symbol>
+      <symbol id="i-share" viewBox="0 0 24 24">
+        <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
+        <path d="M8.6 10.7l6.8-4 1 1.7-6.8 4zm0 2.6l1-1.7 6.8 4-1 1.7z" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <path d="M8 2h12v14h-2V4H8z" /><path d="M4 6h12v16H4zm2 2v12h8V8z" />
+      </symbol>
+      <symbol id="i-crown" viewBox="0 0 24 24"><path d="M2 7l5 4 5-7 5 7 5-4-2 12H4zm2 13h16v2H4z" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 2a10 10 0 110 20 10 10 0 010-20zm0 2a8 8 0 100 16 8 8 0 000-16zm-1 3h2v4h4v2h-4v4h-2v-4H7v-2h4z" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M9.5 16.2L5 11.7l-1.6 1.6 6.1 6.1L21 7.9l-1.6-1.6z" /></symbol>
+      <symbol id="i-stopwatch" viewBox="0 0 24 24">
+        <path d="M9 1h6v2H9zm10.1 4.5l1.4-1.4 1.4 1.4-1.4 1.4zM12 4a9 9 0 110 18 9 9 0 010-18zm0 2a7 7 0 100 14 7 7 0 000-14zm-1 2h2v5.4l3.2 2-1 1.7-4.2-2.6z" />
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3h2v16h16v2H3zm4 9h3v6H7zm5-5h3v11h-3zm5 3h3v8h-3z" /></symbol>
+      <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 2l11 19H1zm-1 7v6h2V9zm0 8v2h2v-2z" /></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M2 4c3-1.5 6.5-1.5 10 1 3.5-2.5 7-2.5 10-1v16c-3-1.5-6.5-1.5-10 1-3.5-2.5-7-2.5-10-1zm2 1.3v12.4c2.4-.6 4.8-.3 7 .9V6.7C8.8 5.2 6.4 4.7 4 5.3zm16 0c-2.4-.6-4.8-.1-7 1.4v11.9c2.2-1.2 4.6-1.5 7-.9z" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <path d="M10 2a8 8 0 016.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1110 2zm0 2a6 6 0 100 12 6 6 0 000-12z" />
+      </symbol>
+      <symbol id="i-cards" viewBox="0 0 24 24">
+        <path d="M7 3h11a2 2 0 012 2v13a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zm0 2v13h11V5z" /><path d="M2 7h2v12a1 1 0 001 1h11v2H5a3 3 0 01-3-3z" />
+      </symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24">
+        <path d="M5 1h10l5 5v17H5zm2 2v18h11V7h-4V3zm2 7h7v2H9zm0 4h7v2H9zm0 4h5v2H9z" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M5.6 4.2L12 10.6l6.4-6.4 1.4 1.4-6.4 6.4 6.4 6.4-1.4 1.4-6.4-6.4-6.4 6.4-1.4-1.4 6.4-6.4-6.4-6.4z" /></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 1a8 8 0 018 8c0 6-8 14-8 14S4 15 4 9a8 8 0 018-8zm0 5a3 3 0 100 6 3 3 0 000-6z" /></symbol>
+      <symbol id="i-user-pin" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4.5" /><path d="M12 12c4.5 0 8 2.6 8 7v1H4v-1c0-4.4 3.5-7 8-7z" /></symbol>
+      <symbol id="i-dagger" viewBox="0 0 24 24"><path d="M19.5 2.5l2 2-9.8 9.8-2-2zM8.3 12.3l3.4 3.4-1.4 1.4-1-1-4.6 4.6-1.4-1.4 4.6-4.6-1-1z" /></symbol>
+      <symbol id="i-deck" viewBox="0 0 24 24"><path d="M4 5h12v16H4zM7 2h13v16h-2V4H7z" /></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M9 2h6l1 2h5v2H3V4h5zm-4 6h14l-1.2 14H6.2z" /></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 1L4 14h6l-1 9 9-13h-6z" /></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 5c5 0 9 4.5 10.5 7C21 14.5 17 19 12 19S3 14.5 1.5 12C3 9.5 7 5 12 5zm0 3a4 4 0 100 8 4 4 0 000-8z" /></symbol>
+      <symbol id="i-fingerprint" viewBox="0 0 100 100">
+        <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
+          <path d="M20 40 C24 18 76 18 80 40" /><path d="M14 52 C14 10 86 10 86 52" stroke-dasharray="40 6" />
+          <path d="M27 48 C27 26 73 26 73 48 C73 62 70 74 64 84" /><path d="M34 50 C34 34 66 34 66 50 C66 64 62 76 56 88" stroke-dasharray="30 5" />
+          <path d="M41 52 C41 42 59 42 59 52 C59 66 54 80 48 90" /><path d="M48 52 C48 66 44 78 38 88" />
+          <path d="M27 58 C28 70 32 80 30 90" stroke-dasharray="14 5" /><path d="M34 60 C36 74 38 82 24 92" />
+          <path d="M8 66 C10 60 12 58 12 52" /><path d="M88 62 C90 58 92 54 92 46" stroke-dasharray="10 5" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= DEKORASI MEJA DETEKTIF ================= -->
+  <div class="decor" aria-hidden="true">
+    <div class="decor-blinds"></div>
+    <div class="decor-lamp-glow"></div>
+    <div class="decor-board">
+      <div class="db-map"></div>
+      <div class="db-photo"><svg><use href="#i-detective" /></svg><span>?</span></div>
+      <div class="db-print"><svg><use href="#i-fingerprint" /></svg></div>
+      <i class="db-pin p1"></i><i class="db-pin p2"></i><i class="db-pin p3"></i><i class="db-pin p4"></i>
+      <svg class="db-strings" viewBox="0 0 200 260" preserveAspectRatio="none">
+        <path d="M30 40 L120 110 L60 170 L150 210 M120 110 L170 60" />
+      </svg>
+    </div>
+    <div class="decor-desk"></div>
+    <svg class="decor-hat"><use href="#i-fedora" /></svg>
+    <div class="decor-glass"><i></i></div>
+    <div class="decor-mug"><span>⚖</span></div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ================= BERANDA ================= -->
+  <section id="view-home" class="view active">
+    <div class="home-wrapper">
+      <div class="brand-hero">
+        <div class="logo logo--big">
+          <svg class="logo-print"><use href="#i-fingerprint" /></svg>
+          <h1><span class="logo-a">Crimson</span> <span class="logo-b">Case</span></h1>
+          <div class="logo-tag">Permainan Deduksi &amp; Investigasi</div>
+        </div>
+        <p class="hero-subtitle">
+          Satu pembunuhan telah terjadi. Ungkap <strong>Tersangka</strong>, <strong>Lokasi</strong>, dan <strong>Senjata</strong> yang tersembunyi — atau tipu semua Detektif sebagai <strong>Imposter</strong>.
+        </p>
+      </div>
+
+      <div class="home-cards">
+        <div class="panel-card panel-dark" id="card-create">
+          <div class="panel-heading"><svg class="ico"><use href="#i-fedora" /></svg><h2>Buat Ruangan Baru</h2></div>
+          <p class="muted">Jadilah host, undang teman lewat link, atau tambahkan bot.</p>
+          <form id="form-create">
+            <label for="create-name">Nama Kamu</label>
+            <input id="create-name" type="text" maxlength="24" placeholder="Contoh: Detektif Andi" required />
+            <button type="submit" class="btn btn-crimson btn-full btn-big">Buat Ruangan</button>
+          </form>
+        </div>
+
+        <div class="panel-card panel-dark" id="card-join">
+          <div class="panel-heading"><svg class="ico"><use href="#i-search" /></svg><h2>Gabung ke Ruangan</h2></div>
+          <p class="muted">Masukkan kode ruangan atau buka link undangan dari host.</p>
+          <form id="form-join">
+            <label for="join-code">Kode Ruangan</label>
+            <input id="join-code" type="text" maxlength="8" placeholder="Contoh: A7K9P2" required />
+            <label for="join-name">Nama Kamu</label>
+            <input id="join-name" type="text" maxlength="24" placeholder="Contoh: Detektif Budi" required />
+            <button type="submit" class="btn btn-gold btn-full btn-big">Gabung Ruangan</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="home-footer">
+        <button id="btn-rules-home" class="btn btn-ghost"><svg class="ico"><use href="#i-book" /></svg> Baca Panduan &amp; Daftar Kartu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOBI ================= -->
+  <section id="view-lobby" class="view">
+    <div class="lobby-container">
+      <header class="lobby-header">
+        <div class="logo">
+          <svg class="logo-print"><use href="#i-fingerprint" /></svg>
+          <h1><span class="logo-a">Crimson</span> <span class="logo-b">Case</span></h1>
+          <div class="logo-tag">Permainan Deduksi &amp; Investigasi</div>
+        </div>
+        <div class="room-code-wrap">
+          <div class="room-code-box" id="btn-copy-code" title="Salin kode ruangan">
+            <span>Kode Ruangan:</span>
+            <strong id="lobby-room-code">------</strong>
+            <svg class="ico"><use href="#i-copy" /></svg>
+          </div>
+          <button id="btn-copy-link" class="btn btn-gold btn-share"><svg class="ico"><use href="#i-share" /></svg> Salin Link Undangan</button>
+        </div>
+      </header>
+
+      <div class="lobby-grid">
+        <div class="dossier">
+          <div class="dossier-tag">Ruangan Menunggu</div>
+          <div class="dossier-clip"></div>
+          <div class="dossier-paper">
+            <div class="panel-title-row">
+              <h2>Daftar Pemain (<span id="lobby-player-count">0</span>/6)</h2>
+              <span class="dossier-hint" id="lobby-min-hint">Minimal 3 pemain</span>
+            </div>
+            <ul id="lobby-player-list" class="lobby-players"></ul>
+          </div>
+        </div>
+
+        <div class="panel-card panel-dark settings-panel">
+          <div class="panel-heading big"><svg class="ico ico-gold"><use href="#i-gear" /></svg><h2>Pengaturan Permainan</h2></div>
+          <div class="setting-group">
+            <label>Mode Permainan</label>
+            <div class="mode-toggle" id="mode-toggle-group">
+              <button id="btn-mode-individual" class="mode-btn active" type="button">
+                <svg class="mode-ico"><use href="#i-users" /></svg>
+                <span><strong>Imposter Perorangan</strong><small>Min. 3 pemain · semua saling lawan<br />Pemain terakhir yang bertahan menang</small></span>
+                <svg class="mode-check"><use href="#i-check" /></svg>
+              </button>
+              <button id="btn-mode-team" class="mode-btn" type="button">
+                <svg class="mode-ico"><use href="#i-detective" /></svg>
+                <span><strong>Tim Detektif vs Imposter</strong><small>Min. 3 pemain · 1 Imposter rahasia<br />Menang lewat misi tim</small></span>
+                <svg class="mode-check"><use href="#i-check" /></svg>
+              </button>
+              <button id="btn-mode-detective" class="mode-btn" type="button">
+                <svg class="mode-ico"><use href="#i-users" /></svg>
+                <span><strong>Tanpa Imposter</strong><small>Min. 2 pemain +<br />Semua Detektif</small></span>
+                <svg class="mode-check"><use href="#i-check" /></svg>
+              </button>
+            </div>
+            <p id="mode-selection-status" class="mode-selection-status" aria-live="polite">Klik mode untuk memilih.</p>
+          </div>
+
+          <div class="setting-group" id="bot-controls">
+            <label>Tambah Bot (Lawan Komputer)</label>
+            <div class="bot-buttons">
+              <button class="btn btn-outline-gold" data-bot-level="easy"><svg class="ico-hat"><use href="#i-fedora" /></svg> + Bot Easy</button>
+              <button class="btn btn-outline-gold" data-bot-level="medium"><svg class="ico-hat"><use href="#i-fedora" /></svg> + Bot Medium</button>
+              <button class="btn btn-outline-gold" data-bot-level="hard"><svg class="ico-hat"><use href="#i-fedora" /></svg> + Bot Hard</button>
+            </div>
+          </div>
+
+          <div class="lobby-actions">
+            <button id="btn-start-game" class="btn btn-crimson btn-full btn-huge"><svg class="ico"><use href="#i-play" /></svg> Mulai Permainan</button>
+            <button id="btn-leave-lobby" class="btn btn-dark btn-full btn-big"><svg class="ico"><use href="#i-door" /></svg> Keluar Ruangan</button>
+          </div>
+          <p class="lobby-note"><svg class="ico"><use href="#i-info" /></svg> <span id="lobby-host-note"></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MEJA PERMAINAN ================= -->
+  <section id="view-game" class="view">
+    <header class="game-topbar">
+      <div class="topbar-left">
+        <div class="logo logo--small">
+          <svg class="logo-print"><use href="#i-fingerprint" /></svg>
+          <div class="mini-brand"><span class="logo-a">Crimson</span> <span class="logo-b">Case</span></div>
+          <div class="logo-tag">Permainan Deduksi &amp; Investigasi</div>
+        </div>
+        <div class="topbar-badges">
+          <span class="room-pill" id="game-room-pill">ROOM</span>
+          <div class="role-badge-wrap">
+            <button id="btn-toggle-role" class="role-pill" title="Klik untuk sembunyikan/tampilkan peran">
+              <span id="my-role-label">DETEKTIF</span>
+              <svg class="ico"><use href="#i-eye" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="timer-card">
+          <svg class="timer-ico"><use href="#i-stopwatch" /></svg>
+          <div class="timer-text">
+            <small>Sisa Waktu</small>
+            <span id="timer-seconds" class="timer-seconds">01:00</span>
+          </div>
+          <div class="timer-bar-wrap"><div id="timer-bar-fill" class="timer-bar-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="prob-calc" id="prob-calc-box" title="Peluang tebakan benar berdasarkan Buku Asumsi">
+          <svg class="ico"><use href="#i-chart" /></svg>
+          <div>
+            <div class="prob-value" id="prob-value">0.29%</div>
+            <div class="prob-detail" id="prob-detail">1 ÷ (7×7×7)</div>
+          </div>
+        </div>
+        <button id="btn-guess-case" class="btn btn-gold btn-top">Tebak Kasus</button>
+        <button id="btn-accuse-imposter" class="btn btn-crimson btn-top"><svg class="ico"><use href="#i-warning" /></svg> Tuduh Imposter</button>
+        <button id="btn-audio-toggle" class="btn btn-square audio-toggle" type="button" aria-pressed="true" title="Matikan musik dan efek suara" aria-label="Matikan musik dan efek suara">♫</button>
+        <button id="btn-rules-game" class="btn btn-square" title="Panduan"><svg class="ico"><use href="#i-book" /></svg></button>
+        <button id="btn-leave-game" class="btn btn-square" title="Keluar (dianggap tersingkir)"><svg class="ico"><use href="#i-door" /></svg></button>
+      </div>
+    </header>
+
+    <nav class="mobile-tabs">
+      <button class="mobile-tab" data-tab="players">Pemain</button>
+      <button class="mobile-tab active" data-tab="actions">Aksi</button>
+      <button class="mobile-tab" data-tab="assumptions">Asumsi</button>
+    </nav>
+
+    <main class="game-grid">
+      <aside class="panel-col col-left" data-panel="players">
+        <div class="panel-box log-box" id="mobile-log-box">
+          <button id="btn-toggle-logs" class="mobile-log-toggle" aria-expanded="false">☷ Log &amp; Catatan</button>
+          <div class="log-tabs">
+            <button class="log-tab active" data-log-tab="public">Log Aktivitas</button>
+            <button class="log-tab" data-log-tab="private">Catatan Rahasia</button>
+          </div>
+          <div id="log-public-list" class="log-list active"></div>
+          <div id="log-private-list" class="log-list"></div>
+        </div>
+      </aside>
+
+      <section class="panel-col col-center active" data-panel="actions">
+        <div class="panel-box game-action-panel">
+          <div class="players-panel">
+            <div class="panel-header">
+              <div class="panel-heading"><svg class="ico ico-gold"><use href="#i-users" /></svg><h3>Pemain</h3></div>
+              <span id="target-hint-badge" class="hint-pill hidden">Pilih Target!</span>
+            </div>
+            <ul id="game-players-list" class="players-list"></ul>
+          </div>
+
+          <div class="table-status-box">
+            <div class="turn-banner">
+              <span class="turn-rule"></span>
+              <svg class="turn-hat"><use href="#i-fedora" /></svg>
+              <h2 class="turn-status" id="turn-status-text">Menunggu...</h2>
+              <span class="turn-rule"></span>
+            </div>
+            <div id="selection-guide" class="selection-guide">
+              Pilih aksi di giliranmu: ambil 1 kartu Aksi atau mainkan 1 kartu Aksi dari tanganmu.
+            </div>
+            <div class="deck-stats">
+              <div class="deck-pill">Tumpukan Aksi: <strong id="deck-count">0</strong></div>
+              <div class="deck-pill"><svg class="ico"><use href="#i-trash" /></svg> Buangan: <strong id="discard-count">0</strong></div>
+              <div class="deck-pill"><svg class="ico"><use href="#i-bolt" /></svg> Jatah Aksi: <strong id="actions-left">0</strong></div>
+            </div>
+          </div>
+
+          <div class="hand-box">
+            <div class="hand-controls-row">
+              <div class="panel-header">
+                <div class="panel-heading"><svg class="ico ico-gold"><use href="#i-book" /></svg><h3>Kartu Aksi di Tangan (<span id="action-hand-count">0</span>/5)</h3></div>
+                <span class="muted">Klik kartu untuk memilih</span>
+              </div>
+              <div class="turn-buttons compact-turn-buttons">
+                <button id="btn-draw-action" class="btn tile-btn" title="Ambil 1 Kartu Aksi"><svg class="ico"><use href="#i-cards" /></svg><span>Ambil 1</span></button>
+                <button id="btn-play-action" class="btn tile-btn tile-primary" disabled title="Mainkan Kartu Terpilih"><svg class="ico"><use href="#i-doc" /></svg><span>Mainkan</span></button>
+                <button id="btn-cancel-select" class="btn tile-btn hidden" title="Batalkan pilihan"><svg class="ico"><use href="#i-x" /></svg><span>Batal</span></button>
+                <button id="btn-pass-passive" class="btn tile-btn hidden" title="Buang kartu bertahan dan lewati giliran"><svg class="ico"><use href="#i-door" /></svg><span>Buang &amp; lewati</span></button>
+              </div>
+            </div>
+            <div id="action-hand-grid" class="action-hand-grid"></div>
+          </div>
+        </div>
+
+        <div class="panel-box clue-hand-box">
+          <div class="panel-header">
+            <div class="panel-heading"><svg class="ico ico-gold"><use href="#i-search" /></svg><h3>Kartu Petunjuk Milikmu (<span id="clue-hand-count">0</span>)</h3></div>
+            <button id="btn-toggle-clue-hand" class="clue-hand-toggle" aria-label="Tutup kartu petunjuk" aria-expanded="true">⌄</button>
+          </div>
+          <div id="clue-hand-content" class="clue-hand-content">
+            <small class="muted">Otomatis dicoret di Buku Asumsi</small>
+            <div id="clue-hand-chips" class="clue-hand-chips"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel-col col-right" data-panel="assumptions">
+        <div class="panel-box assumption-box">
+          <div class="panel-header">
+            <div class="panel-heading"><svg class="ico ico-gold"><use href="#i-book" /></svg><h3>Buku Asumsi</h3></div>
+            <button id="btn-reset-assumptions" class="btn btn-outline-gold btn-sm">Reset</button>
+          </div>
+          <small id="assumption-subhint" class="assumption-hint">Klik: 💀 Coret → ❓ Curiga → ✅ Yakin → Kosong</small>
+          <div id="assumption-categories" class="assumption-categories"></div>
+        </div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- MODAL: INVESTIGASI -->
+  <div id="modal-investigation" class="modal-backdrop hidden">
+    <div class="modal-card modal-alert">
+      <h2>🔍 Anda Diinvestigasi!</h2>
+      <p id="inv-prompt-text"></p>
+      <div id="inv-asked-clues" class="asked-clues-list"></div>
+      <div id="inv-response-options" class="modal-options"></div>
+      <div class="modal-timer">Batas waktu jawab: <strong id="inv-timer">45s</strong></div>
+    </div>
+  </div>
+
+  <!-- MODAL: SEARCH -->
+  <div id="modal-search" class="modal-backdrop hidden">
+    <div class="modal-card modal-alert">
+      <h2>🔎 Pertanyaan Search</h2>
+      <p id="search-prompt-text"></p>
+      <div id="search-clue-box" class="search-clue-box"></div>
+      <div id="search-response-options" class="modal-options"></div>
+      <div class="modal-timer">Batas waktu jawab: <strong id="search-timer">45s</strong></div>
+    </div>
+  </div>
+
+  <!-- MODAL: TEBAK KASUS -->
+  <div id="modal-guess" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h2>🎯 Tebak Kartu Kasus</h2>
+      <p class="muted">Tebakan diambil dari kartu bertanda centang hijau (✅ V) di Buku Asumsi. Jika salah satu saja keliru, kamu langsung tersingkir!</p>
+      <div id="guess-summary" class="guess-summary"></div>
+      <div id="guess-error" class="form-error hidden"></div>
+      <div class="modal-actions">
+        <button id="btn-confirm-guess" class="btn btn-gold">Kirim Tebakan</button>
+        <button id="btn-close-guess" class="btn btn-dark">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TUDUH IMPOSTER -->
+  <div id="modal-accuse" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h2>⚖️ Tuduh Imposter</h2>
+      <p class="muted">Pilih pemain yang kamu yakini sebagai Imposter. Jika tepat, Tim Detektif langsung menang. Jika salah, kamu tersingkir!</p>
+      <div id="accuse-targets" class="accuse-targets"></div>
+      <div class="modal-actions">
+        <button id="btn-confirm-accuse" class="btn btn-crimson" disabled>Kirim Tuduhan</button>
+        <button id="btn-close-accuse" class="btn btn-dark">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: KONFIRMASI KELUAR -->
+  <div id="modal-leave-game" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="leave-game-title">
+    <div class="modal-card">
+      <h2 id="leave-game-title">Keluar dari permainan?</h2>
+      <p class="muted">Kamu akan keluar dari permainan saat ini dan kembali ke lobi.</p>
+      <div class="modal-actions">
+        <button id="btn-confirm-leave" class="btn btn-crimson">Ya, Keluar</button>
+        <button id="btn-cancel-leave" class="btn btn-dark">Tidak</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PERMAINAN SELESAI -->
+  <div id="modal-gameover" class="modal-backdrop hidden">
+    <div class="modal-card modal-gameover">
+      <div id="gameover-badge" class="gameover-badge">Permainan Selesai</div>
+      <h2 id="gameover-title">Hasil Permainan</h2>
+      <p id="gameover-reason" class="gameover-reason"></p>
+
+      <div class="case-reveal-box">
+        <h3>Kartu Kasus Sebenarnya</h3>
+        <div id="gameover-case-cards" class="case-reveal-grid"></div>
+      </div>
+
+      <div class="roles-reveal-box">
+        <h3>Peran Semua Pemain</h3>
+        <ul id="gameover-roles-list" class="roles-reveal-list"></ul>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-play-again" class="btn btn-crimson">Main Lagi (Kembali ke Lobi)</button>
+        <button id="btn-close-gameover" class="btn btn-dark">Lihat Papan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PANDUAN -->
+  <div id="modal-rules" class="modal-backdrop hidden">
+    <div class="modal-card modal-rules">
+      <div class="panel-header">
+        <h2>📖 Panduan Crimson Case</h2>
+        <button id="btn-close-rules" class="btn btn-dark btn-sm">Tutup</button>
+      </div>
+      <div class="rules-content">
+        <p><strong>Tujuan:</strong> Temukan 3 Kartu Kasus rahasia (1 Tersangka, 1 Lokasi, 1 Senjata). Kartu petunjuk yang dipegang pemain PASTI bukan jawaban.</p>
+        <p><strong>Alur Giliran (60 detik):</strong> Pilih Ambil 1 Kartu Aksi (maks. 5 kartu di tangan) atau Mainkan 1 Kartu Aksi. <em>Double Action</em> menambah +1 jatah aksi.</p>
+        <p><strong>Mode Imposter Perorangan (minimal 3 pemain):</strong> Ada tepat 1 Imposter, tetapi semua pemain tetap saling bersaing sendiri. Pemain terakhir yang bertahan menang; siapa pun juga langsung menang jika lebih dahulu memecahkan kasus dengan benar.</p>
+        <p><strong>Mode Tim Detektif vs Imposter (minimal 3 pemain):</strong> Ada tepat 1 Imposter. Selama permainan, setiap pemain hanya mengetahui perannya sendiri. Tim Detektif menang jika berhasil menuduh Imposter atau menebak ketiga Kartu Kasus dengan benar. Imposter menang jika lebih dahulu menebak ketiga Kartu Kasus dengan benar. Jumlah kartu Aksi pemain lain dan aksi pengganggu tetap rahasia. Berkurangnya jumlah pemain aktif tidak otomatis menentukan pemenang.</p>
+        <p><strong>Tebak Kasus &amp; Tuduh Imposter:</strong> Bisa ditekan kapan saja selama aktif dan tidak memakai jatah aksi. Jika salah, kamu langsung tersingkir!</p>
+        <p><strong>Buku Asumsi &amp; Peluang:</strong> Klik nama untuk menandai 💀 (bukan jawaban), ✅ (yakin jawaban), ❓ (curiga). Peluang = <code>1 ÷ (sisa tersangka × sisa lokasi × sisa senjata)</code>.</p>
+        <h4>Daftar 14 Kartu Aksi (40 Kartu)</h4>
+        <ul id="rules-action-list" class="rules-action-list"></ul>
+        <h4>Galeri Semua Kartu</h4>
+        <p class="muted">Ketuk ⤢ pada kartu untuk memperbesar. Gambar kartu bisa diganti lewat folder <code>kartu</code> di samping CrimsonCase.exe.</p>
+        <div id="rules-card-gallery" class="rules-gallery"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/service-worker.js").catch((error) => console.warn("PWA offline cache unavailable:", error)));</script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

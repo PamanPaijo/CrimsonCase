@@ -1,0 +1,376 @@
+/* ==========================================================================
+   KARTU REMI MEWAH  -  dipakai oleh public/js/cards.js
+   Ukuran: pc--xs / sm / md / lg / xl.  Semua isi kartu memakai satuan cqw
+   (persen lebar kartu), jadi desainnya ikut membesar/mengecil dengan rapi.
+   ========================================================================== */
+
+.pc {
+  --pc-w: 132px;
+  --gold-hi: #f6e2a6;
+  --gold-mid: #d4a64a;
+  --gold-lo: #8a6114;
+  --face-1: #3a1620;
+  --face-2: #170a0f;
+  --ribbon: #8f1b28;
+  --ink: #f6eedc;
+
+  container-type: inline-size;
+  position: relative;
+  width: var(--pc-w);
+  aspect-ratio: 5 / 7;
+  flex: 0 0 auto;
+  border-radius: calc(var(--pc-w) * 0.07);
+  background: linear-gradient(135deg, var(--gold-hi) 0%, var(--gold-mid) 28%, var(--gold-lo) 52%, var(--gold-hi) 74%, var(--gold-mid) 100%);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.15) inset;
+  user-select: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pc--xs { --pc-w: 44px; }
+.pc--sm { --pc-w: 96px; }
+.pc--md { --pc-w: 150px; }
+.pc--lg { --pc-w: 170px; }
+.pc--xl { --pc-w: min(80vw, 360px, 62vh); }
+
+/* Warna dasar per kategori */
+.pc--suspect  { --face-1: #45161f; --face-2: #170a0f; --ribbon: #8f1b28; }
+.pc--location { --face-1: #123328; --face-2: #08140f; --ribbon: #1d6a4c; }
+.pc--weapon   { --face-1: #1b2536; --face-2: #0a0e16; --ribbon: #34507a; }
+.pc--action   { --face-1: #2a2433; --face-2: #110e16; --ribbon: #5b4a1f; }
+.pc--g-info    { --ribbon: #1f5f82; }
+.pc--g-defense { --ribbon: #1d6a4c; }
+.pc--g-speed   { --ribbon: #8a6114; }
+.pc--g-disrupt { --ribbon: #8f1b28; }
+
+/* Muka kartu: masuk sedikit dari bingkai emas */
+.pc-face {
+  position: absolute;
+  inset: 2.6cqw;
+  border-radius: 5.5cqw;
+  background:
+    radial-gradient(ellipse at 50% 38%, var(--face-1) 0%, var(--face-2) 78%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10cqw 7cqw 7cqw;
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+/* Garis hias ganda di dalam muka kartu */
+.pc-face::before {
+  content: '';
+  position: absolute;
+  inset: 3.2cqw;
+  border: 0.9cqw double rgba(212, 166, 74, 0.75);
+  border-radius: 4cqw;
+  pointer-events: none;
+}
+
+/* Hiasan sudut kecil */
+.pc-face::after {
+  content: '';
+  position: absolute;
+  inset: 5.5cqw;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 0 0, rgba(212, 166, 74, 0.55) 0 1.4cqw, transparent 1.5cqw),
+    radial-gradient(circle at 100% 0, rgba(212, 166, 74, 0.55) 0 1.4cqw, transparent 1.5cqw),
+    radial-gradient(circle at 0 100%, rgba(212, 166, 74, 0.55) 0 1.4cqw, transparent 1.5cqw),
+    radial-gradient(circle at 100% 100%, rgba(212, 166, 74, 0.55) 0 1.4cqw, transparent 1.5cqw);
+}
+
+/* Angka + simbol di pojok, seperti kartu remi */
+.pc-corner {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  color: var(--gold-mid);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+.pc-corner b { font-size: 10cqw; font-weight: 700; }
+.pc-corner i { font-size: 8cqw; font-style: normal; margin-top: 0.5cqw; }
+.pc-tl { top: 6.5cqw; left: 7.5cqw; }
+.pc-br { bottom: 6.5cqw; right: 7.5cqw; transform: rotate(180deg); }
+
+.pc-cat {
+  z-index: 1;
+  max-width: 62%;
+  font-size: 5cqw;
+  letter-spacing: 0.2em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+  margin-top: 1.5cqw;
+}
+
+/* Medali tengah */
+.pc-art {
+  z-index: 1;
+  position: relative;
+  width: 58cqw;
+  aspect-ratio: 1;
+  margin: 6cqw 0 5cqw;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.35) 70%);
+  border: 1.4cqw double var(--gold-mid);
+  box-shadow: 0 0 0 1.2cqw rgba(0, 0, 0, 0.35), 0 0 6cqw rgba(212, 166, 74, 0.18);
+}
+.pc-art--short { width: 40cqw; margin: 4cqw 0 4cqw; }
+
+.pc-mono {
+  position: relative;
+  z-index: 1;
+  font-size: 21cqw;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold-mid) 55%, var(--gold-lo));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.6));
+}
+.pc-art--short .pc-mono { font-size: 15cqw; }
+
+.pc-suit-bg {
+  position: absolute;
+  font-size: 44cqw;
+  color: rgba(212, 166, 74, 0.1);
+  line-height: 1;
+}
+.pc-art--short .pc-suit-bg { font-size: 30cqw; }
+
+/* Pita nama */
+.pc-ribbon {
+  z-index: 1;
+  width: 100%;
+  padding: 2.4cqw 6cqw;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ribbon) 85%, white 15%), var(--ribbon));
+  border-top: 0.8cqw solid var(--gold-mid);
+  border-bottom: 0.8cqw solid var(--gold-mid);
+  clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+  text-align: center;
+  box-shadow: 0 2cqw 4cqw rgba(0, 0, 0, 0.4);
+}
+.pc-name {
+  display: block;
+  font-size: 8.4cqw;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
+}
+
+.pc-sub {
+  z-index: 1;
+  margin-top: 3cqw;
+  font-size: 6.4cqw;
+  font-style: italic;
+  color: #d9c48f;
+}
+
+.pc-desc {
+  z-index: 1;
+  margin-top: 3.5cqw;
+  width: 72%;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 6.2cqw;
+  line-height: 1.3;
+  text-align: center;
+  color: #e8e0cf;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pc-foot {
+  z-index: 1;
+  margin-top: auto;
+  margin-bottom: 1cqw;
+  width: 66%;
+  display: flex;
+  justify-content: space-between;
+  gap: 3cqw;
+  white-space: nowrap;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 4.4cqw;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+}
+
+/* Kartu kecil: sembunyikan teks panjang */
+.pc--sm .pc-desc, .pc--sm .pc-foot,
+.pc--xs .pc-desc, .pc--xs .pc-foot, .pc--xs .pc-corner,
+.pc--xs .pc-cat, .pc--xs .pc-sub { display: none; }
+.pc--sm .pc-art--short { width: 50cqw; margin: 8cqw 0 7cqw; }
+
+/* Kartu dengan gambar milik sendiri */
+.pc-img {
+  position: absolute;
+  inset: 2.6cqw;
+  width: calc(100% - 5.2cqw);
+  height: calc(100% - 5.2cqw);
+  object-fit: cover;
+  border-radius: 5.5cqw;
+  display: block;
+  background: #111;
+}
+
+/* Punggung kartu */
+.pc--back .pc-face {
+  background:
+    repeating-linear-gradient(45deg, rgba(212, 166, 74, 0.22) 0 1px, transparent 1px 9cqw),
+    repeating-linear-gradient(-45deg, rgba(212, 166, 74, 0.22) 0 1px, transparent 1px 9cqw),
+    radial-gradient(ellipse at 50% 50%, #7d1522, #2a070c 80%);
+  justify-content: center;
+  padding: 0;
+}
+.pc-back-emblem {
+  z-index: 1;
+  width: 54cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2cqw double var(--gold-mid);
+  background: #2a070c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 20cqw;
+  color: var(--gold-mid);
+  letter-spacing: -0.12em;
+}
+.pc-back-emblem span:last-child { transform: rotate(180deg); }
+
+/* Interaksi */
+.pc.is-clickable { cursor: pointer; }
+.pc.is-clickable:hover { transform: translateY(-5px); }
+.pc.selected {
+  transform: translateY(-9px);
+  box-shadow: 0 0 0 3px var(--gold-hi), 0 0 22px rgba(246, 226, 166, 0.55), 0 10px 20px rgba(0, 0, 0, 0.6);
+}
+.pc--passive:not(.selected) { filter: saturate(0.75) brightness(0.9); }
+.pc.is-muted { filter: grayscale(0.85) brightness(0.6); }
+
+.pc-zoom {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  z-index: 3;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-mid);
+  background: #1b1823;
+  color: var(--gold-hi);
+  font-size: 14px;
+  line-height: 1;
+  cursor: zoom-in;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.pc:hover .pc-zoom, .pc-zoom:focus-visible { opacity: 1; }
+@media (hover: none) { .pc-zoom { opacity: 0.9; } }
+.pc--sm .pc-zoom { width: 22px; height: 22px; font-size: 12px; top: -6px; right: -6px; }
+
+.pc-zoom-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(5, 4, 8, 0.86);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  cursor: zoom-out;
+}
+.pc-zoom-backdrop.hidden { display: none; }
+.pc-zoom-backdrop .pc { animation: pc-pop 0.22s ease; }
+.pc-zoom-caption {
+  max-width: 420px;
+  margin: 0;
+  text-align: center;
+  color: #e8e0cf;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+/* Membalik kartu (pengungkapan Kartu Kasus) */
+.pc-flip { animation: pc-flip 0.7s ease both; }
+.pc-flip:nth-child(2) { animation-delay: 0.25s; }
+.pc-flip:nth-child(3) { animation-delay: 0.5s; }
+@keyframes pc-flip {
+  0% { transform: perspective(600px) rotateY(90deg); opacity: 0; }
+  100% { transform: perspective(600px) rotateY(0); opacity: 1; }
+}
+@keyframes pc-pop {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ---- Tata letak di layar game ---------------------------------------- */
+.action-hand-grid.pc-row,
+.clue-hand-chips.pc-row,
+.pc-gallery-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 12px;
+  padding: 10px 4px 4px;
+}
+.clue-hand-chips.pc-row { gap: 12px 10px; }
+
+.pc-labeled {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.pc-labeled.held { color: #6fdcaa; }
+
+.asked-clues-list.pc-row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.search-clue-box.pc-row {
+  display: flex;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.case-reveal-grid.pc-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.deck-pill .pc { vertical-align: middle; margin-right: 6px; }
+.deck-pill.with-card { display: inline-flex; align-items: center; }
+
+.rules-gallery h4 { margin: 14px 0 2px; }
+
+@media (max-width: 780px) {
+  .pc--md { --pc-w: 128px; }
+  .pc--lg { --pc-w: 104px; }
+  .pc--sm { --pc-w: 86px; }
+}

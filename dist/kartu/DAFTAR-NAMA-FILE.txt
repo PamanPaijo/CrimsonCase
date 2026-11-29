@@ -1,0 +1,67 @@
+GAMBAR KARTU CRIMSON CASE
+=========================
+
+Taruh gambar kartu di folder ini. Nama file harus PERSIS seperti daftar di bawah,
+lalu tambahkan akhiran .png, .jpg, .jpeg, .webp, .gif, atau .svg.
+Contoh: suspect_lydia_grey.png
+
+Ukuran yang disarankan: rasio 5:7 (kartu remi), misalnya 750 x 1050 piksel.
+Gambar dipasang memenuhi seluruh muka kartu dan dibingkai emas oleh game.
+Kartu yang gambarnya belum ada otomatis memakai desain bawaan.
+Setelah menambah/mengganti gambar, cukup muat ulang (refresh) halaman game.
+
+
+--- TERSANGKA ---
+suspect_charles_langford     Charles Langford
+suspect_vincent_lance        Vincent Lance
+suspect_oliver_briggs        Oliver Briggs
+suspect_nathan_greaves       Nathan Greaves
+suspect_lydia_grey           Lydia Grey
+suspect_henry_osullivan      Henry O’Sullivan
+suspect_harold_vincent       Harold Vincent
+suspect_evelyn_carter        Evelyn Carter
+suspect_victor_ramirez       Victor Ramirez
+suspect_sandra_whitmore      Sandra Whitmore
+
+--- LOKASI ---
+location_attic               Attic
+location_art_gallery         Art Gallery
+location_ballroom            Ballroom
+location_greenhouse          Greenhouse
+location_master_bedroom      Master Bedroom
+location_kitchen             Kitchen
+location_conservatory        Conservatory
+location_grand_library       Grand Library
+location_wine_cellar         Wine Cellar
+location_smoking_room        Smoking Room
+
+--- SENJATA ---
+weapon_rustic_pan            Rustic Pan
+weapon_wood_bats             Wood Bats
+weapon_revolver_gun          Revolver Gun
+weapon_pipe_stick            Pipe Stick
+weapon_golf_stick            Golf Stick
+weapon_rope                  Rope
+weapon_poison                Poison
+weapon_knife                 Knife
+weapon_throwing_knife        Throwing Knife
+weapon_scissors              Scissors
+
+--- KARTU AKSI ---
+aksi_investigasi             Investigasi
+aksi_search                  Search
+aksi_peek_case               Peek Case
+aksi_deteksi                 Deteksi
+aksi_reveal_clue             Reveal Clue
+aksi_alibi                   Alibi
+aksi_bluff                   Bluff
+aksi_double_action           Double Action
+aksi_steal_action            Steal Action
+aksi_sabotage                Sabotage
+aksi_diversion               Diversion
+aksi_skip_turn               Skip Turn
+aksi_switch_hands            Switch Hands
+aksi_framed                  Framed
+
+--- PUNGGUNG KARTU ---
+belakang                     Sisi belakang kartu (tumpukan)

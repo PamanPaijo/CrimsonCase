@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Crimson Case â€” Permainan Deduksi & Investigasi",
+  "short_name": "Crimson Case",
+  "description": "Permainan kartu deduksi dan investigasi untuk dimainkan bersama.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#120b08",
+  "theme_color": "#120b08",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
