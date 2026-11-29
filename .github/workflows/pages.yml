@@ -1,0 +1,98 @@
+name: Publish Crimson Case Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publish:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get source
+        uses: actions/checkout@v4
+      - name: Prepare GitHub Pages site
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, re, shutil, urllib.parse
+
+          site = Path('site')
+          shutil.copytree('public', site, dirs_exist_ok=True)
+          (site / 'shared').mkdir(parents=True, exist_ok=True)
+          shutil.copy2('src/shared/constants.js', site / 'shared/constants.js')
+          (site / '.nojekyll').write_text('')
+
+          if Path('dist/kartu').is_dir():
+              shutil.copytree('dist/kartu', site / 'kartu', dirs_exist_ok=True)
+
+          replacements = {
+              'index.html': [
+                  ('href="/manifest.webmanifest"', 'href="./manifest.webmanifest"'),
+                  ('href="/icons/', 'href="./icons/'),
+                  ('href="/fonts.css"', 'href="./fonts.css"'),
+                  ('href="/styles.css"', 'href="./styles.css"'),
+                  ('href="/cards.css"', 'href="./cards.css"'),
+                  ('href="/theme.css"', 'href="./theme.css"'),
+                  ('register("/service-worker.js")', 'register("./service-worker.js")'),
+                  ('src="/js/app.js"', 'src="./js/app.js"'),
+              ],
+              'fonts.css': [("url('/fonts/", "url('./fonts/")],
+              'js/app.js': [
+                  ("from '/shared/constants.js'", "from '../shared/constants.js'"),
+                  ("from '/js/cards.js'", "from './cards.js'"),
+                  ("from '/js/audio.js'", "from './audio.js'"),
+              ],
+              'js/cards.js': [("from '/shared/constants.js'", "from '../shared/constants.js'")],
+              'service-worker.js': [
+                  ("'/index.html'", "'./index.html'"),
+                  ("'/manifest.webmanifest'", "'./manifest.webmanifest'"),
+                  ("'/icons/icon.svg'", "'./icons/icon.svg'"),
+                  ("'/styles.css'", "'./styles.css'"),
+                  ("'/theme.css'", "'./theme.css'"),
+                  ("'/cards.css'", "'./cards.css'"),
+                  ("'/fonts.css'", "'./fonts.css'"),
+                  ("'/js/app.js'", "'./js/app.js'"),
+                  ("'/js/cards.js'", "'./js/cards.js'"),
+                  ("'/js/audio.js'", "'./js/audio.js'"),
+                  ("'/shared/constants.js'", "'./shared/constants.js'"),
+              ],
+              'manifest.webmanifest': [
+                  ('"start_url": "/"', '"start_url": "./index.html"'),
+                  ('"scope": "/"', '"scope": "./"'),
+                  ('"src": "/icons/', '"src": "./icons/'),
+              ],
+          }
+          for rel, pairs in replacements.items():
+              path = site / rel
+              text = path.read_text(encoding='utf-8')
+              for old, new in pairs:
+                  text = text.replace(old, new)
+              path.write_text(text, encoding='utf-8')
+
+          cards = site / 'js/cards.js'
+          text = cards.read_text(encoding='utf-8')
+          art_dir = site / 'kartu'
+          if art_dir.is_dir():
+              allowed = {'.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg'}
+              assets = {p.stem: '../kartu/' + urllib.parse.quote(p.name) for p in art_dir.iterdir() if p.suffix.lower() in allowed}
+              text = text.replace('const images = {};', 'const images = ' + json.dumps(assets, ensure_ascii=False) + ';', 1)
+          cards.write_text(text, encoding='utf-8')
+          PY
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Publish site
+        id: deployment
+        uses: actions/deploy-pages@v4
