@@ -1,4 +1,4 @@
-name: Publish Crimson Case Pages
+name: Publish Crimson Case Pages HTTPS
 on:
   push:
     branches: [main]
